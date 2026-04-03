@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Práticas em Pesquisa Aplicada em Administração — PPGA UNINOVE</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-tertiary: #ededeb;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #555550;
+    --color-text-tertiary: #888780;
+    --color-border-tertiary: rgba(26,26,24,0.12);
+    --color-border-secondary: rgba(26,26,24,0.25);
+    --color-border-primary: rgba(26,26,24,0.35);
+    --color-text-info: #0C447C;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2a2a28;
+      --color-background-tertiary: #141412;
+      --color-text-primary: #f0efea;
+      --color-text-secondary: #a8a8a0;
+      --color-text-tertiary: #666660;
+      --color-border-tertiary: rgba(240,239,234,0.10);
+      --color-border-secondary: rgba(240,239,234,0.22);
+      --color-border-primary: rgba(240,239,234,0.32);
+      --color-text-info: #85B7EB;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header { padding-bottom: 1.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; }
+  .header h1 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .header .sub { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 10px; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+  .meta-item { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; }
+  .meta-item .lbl { font-size: 10px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2px; }
+  .meta-item .val { font-size: 13px; color: var(--color-text-primary); font-weight: 500; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .tab { font-size: 13px; padding: 8px 14px; cursor: pointer; color: var(--color-text-secondary); border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: var(--color-text-primary); border-bottom-color: var(--color-text-primary); font-weight: 500; }
+  .tab:hover { color: var(--color-text-primary); }
+
+  .section-label { font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+
+  .tl-item { display: flex; gap: 16px; margin-bottom: 4px; cursor: pointer; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; width: 36px; flex-shrink: 0; }
+  .tl-dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); color: var(--color-text-secondary); }
+  .tl-dot.presencial { background: #E1F5EE; color: #0F6E56; border-color: #9FE1CB; }
+  .tl-dot.remota { background: #E6F1FB; color: #185FA5; border-color: #B5D4F4; }
+  .tl-dot.entre { background: var(--color-background-secondary); color: var(--color-text-tertiary); border-style: dashed; }
+  .tl-dot.avaliacao { background: #EEEDFE; color: #534AB7; border-color: #CECBF6; }
+  .tl-line { width: 1px; flex: 1; background: var(--color-border-tertiary); margin: 2px 0; min-height: 16px; }
+  .tl-body { flex: 1; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 12px 14px; margin-bottom: 4px; transition: border-color 0.15s; }
+  .tl-body:hover { border-color: var(--color-border-secondary); }
+  .tl-body.expanded { border-color: var(--color-border-secondary); }
+  .tl-date { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 2px; }
+  .tl-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .tl-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+  .badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+  .badge-pres { background: #E1F5EE; color: #0F6E56; }
+  .badge-rem { background: #E6F1FB; color: #185FA5; }
+  .badge-entre { background: var(--color-background-secondary); color: var(--color-text-tertiary); }
+  .badge-aval { background: #EEEDFE; color: #534AB7; }
+
+  .detail { margin-top: 10px; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 10px; display: none; }
+  .detail.show { display: block; }
+  .detail-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 10px; }
+  .ref-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); margin-bottom: 6px; font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .ref-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .entregas-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; background: #FAEEDA; border-radius: var(--border-radius-md); margin-bottom: 6px; font-size: 12px; color: #633806; line-height: 1.5; }
+  .ref-link { color: var(--color-text-info); font-size: 11px; display: block; margin-top: 2px; word-break: break-all; }
+
+  .aval-card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 14px 16px; margin-bottom: 10px; }
+  .aval-pct { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .aval-bar-bg { height: 4px; border-radius: 2px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); margin: 8px 0 6px; }
+  .aval-bar-fill { height: 100%; border-radius: 2px; }
+  .prose { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <div class="sub">Universidade Nove de Julho — PPGA · Mestrado · 2026-1</div>
+  <h1>Práticas em Pesquisa Aplicada em Administração</h1>
+  <div style="font-size:13px;color:var(--color-text-tertiary);margin-top:4px;">
+    Prof. Dr. Emerso Antonio Maccari &nbsp;·&nbsp;
+    <a href="mailto:praticaspesquisa2026@gmail.com" style="color:var(--color-text-info)">praticaspesquisa2026@gmail.com</a>
+  </div>
+  <div class="meta-grid">
+    <div class="meta-item"><div class="lbl">Créditos / Carga</div><div class="val">4 créditos / 60h</div></div>
+    <div class="meta-item"><div class="lbl">Dia</div><div class="val">Sextas-feiras</div></div>
+    <div class="meta-item"><div class="lbl">Remota síncrona</div><div class="val">18h15 – 22h00</div></div>
+    <div class="meta-item"><div class="lbl">Presencial</div><div class="val">13h30 – 17h15</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('cronograma',this)">Cronograma</button>
+  <button class="tab" onclick="showTab('ementa',this)">Ementa & Objetivos</button>
+  <button class="tab" onclick="showTab('avaliacao',this)">Avaliação</button>
+</div>
+
+<div id="tab-cronograma">
+  <div class="section-label" style="margin-bottom:12px">Selecione um módulo para ver detalhes, referências e entregas</div>
+  <div id="timeline"></div>
+</div>
+
+<div id="tab-ementa" style="display:none">
+  <div class="section-label">Ementa</div>
+  <p class="prose" style="margin-bottom:1.5rem">Estudo da pós-graduação stricto sensu no Brasil, com ênfase na estrutura, no funcionamento e nos critérios de avaliação da CAPES. Análise da Plataforma Lattes como instrumento de registro, qualificação e acompanhamento da produção acadêmica. Discussão das produções científicas, técnicas e tecnológicas e de suas interfaces com a pesquisa aplicada. Fundamentos e estruturação do relato técnico-científico, contemplando a definição do problema de pesquisa, elaboração da introdução, formulação de objetivos, construção do referencial teórico, escolha e justificativa do método, prescrição da solução, análise dos resultados e elaboração das conclusões.</p>
+  <div class="section-label">Objetivos</div>
+  <p class="prose" style="margin-bottom:1.5rem">Desenvolver competências teórico-práticas relacionadas à pesquisa científica aplicada no âmbito da pós-graduação stricto sensu, com foco na compreensão do sistema de avaliação da CAPES, no uso qualificado da Plataforma Lattes, na produção científica, técnica e tecnológica e na elaboração de relatos técnico-científicos.</p>
+  <div class="section-label">Metodologia</div>
+  <p class="prose">A disciplina é desenvolvida em oito módulos. O primeiro é destinado à aula magna, o segundo à introdução dos conteúdos, os módulos intermediários ao desenvolvimento temático e o último ao encerramento com apresentação dos relatos técnicos. Cada módulo divide-se em dois momentos: <span style="font-weight:500">Parte 1</span> — entrega e discussão das atividades pré-aula; <span style="font-weight:500">Parte 2</span> — exposição dialogada e orientação metodológica. Os trabalhos são entregues em formato MS Word por e-mail ou no ambiente virtual.</p>
+</div>
+
+<div id="tab-avaliacao" style="display:none">
+  <div class="section-label">Composição da nota final</div>
+  <div class="aval-card">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">Nota 1 — Participação em sala (individual)</div>
+    <div class="aval-pct">20%</div>
+    <div class="aval-bar-bg"><div class="aval-bar-fill" style="width:20%;background:#0F6E56"></div></div>
+  </div>
+  <div class="aval-card">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">Nota 2 — Resenhas Críticas (individual)</div>
+    <div class="aval-pct">30%</div>
+    <div class="aval-bar-bg"><div class="aval-bar-fill" style="width:30%;background:#185FA5"></div></div>
+  </div>
+  <div class="aval-card">
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">Nota 3 — Relato Técnico: texto + seminário (individual)</div>
+    <div class="aval-pct">50%</div>
+    <div class="aval-bar-bg"><div class="aval-bar-fill" style="width:50%;background:#534AB7"></div></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const modulos = [
+  { num:1, data:"19/03", tipo:"remota", titulo:"Aula Magna", desc:"Abertura oficial da disciplina.", refs:[], entregas:[] },
+  { num:2, data:"Entre aulas", tipo:"entre", titulo:"Atividade pré-aula 3",
+    desc:"Leitura orientada dos textos e visualização do vídeo indicados para a aula 3, com elaboração das resenhas críticas e comentário analítico. Organização das principais ideias sobre pós-graduação stricto sensu e sistema de avaliação da CAPES.",
+    refs:[
+      {txt:"Maccari et al. (2014). Proposta de um modelo de gestão de PPGs na área de Administração a partir dos sistemas CAPES e AACSB. Revista de Administração (SP), 49(2), 369–383.", link:null},
+      {txt:"Maccari & Nishimura (2014). Povoamento dos estratos conceitos 6 e 7 no sistema CAPES. REAd (Porto Alegre), 20(3), 601–624.", link:null},
+      {txt:"Vídeo: Avaliação do sistema CAPES. Interconexão Brasil.", link:"https://www.youtube.com/watch?v=G-j-YZJdcwg"},
+    ],
+    entregas:["Resenha crítica do Artigo 1 (2 páginas) — enviar por e-mail","Resenha crítica do Artigo 2 (2 páginas) — enviar por e-mail","Comentário analítico do vídeo (1 página) — enviar por e-mail"]
+  },
+  { num:3, data:"10/04", tipo:"presencial", titulo:"Apresentação da disciplina · PPGs · Sistema CAPES",
+    desc:"Apresentação da disciplina. Programas de Pós-graduação Stricto Sensu. Sistema de Avaliação da CAPES.",
+    refs:[
+      {txt:"Maccari et al. (2014). Proposta de um modelo de gestão de PPGs (CAPES/AACSB). Revista de Administração (SP), 49(2), 369–383.", link:null},
+      {txt:"Maccari & Nishimura (2014). Estratos conceitos 6 e 7 no sistema CAPES. REAd, 20(3), 601–624.", link:null},
+      {txt:"Vídeo: Avaliação do sistema CAPES. Interconexão Brasil.", link:"https://www.youtube.com/watch?v=G-j-YZJdcwg"},
+    ], entregas:[]
+  },
+  { num:4, data:"Entre aulas", tipo:"entre", titulo:"Atividade pré-aula 5",
+    desc:"Leitura prévia das referências da aula 5, com atenção ao uso da Plataforma Lattes e à estrutura do relato técnico. Sistematização dos pontos centrais e preparação das resenhas críticas.",
+    refs:[
+      {txt:"Biancolino et al. (2012). Protocolo para elaboração de relatos de produção técnica. GeP, 3(2), 294–307.", link:null},
+      {txt:"Maccari, Pang, Serra, Esperança & Santos (2026). Governança, Legitimidade e Qualidade na Pós-Graduação: Brasil–China. UNINOVE.", link:null},
+    ],
+    entregas:["Resenha crítica do Artigo 1 (2 páginas) — enviar por e-mail","Resenha crítica do Artigo 2 (2 páginas) — enviar por e-mail"]
+  },
+  { num:5, data:"17/04", tipo:"remota", titulo:"Plataforma Lattes · Relato Técnico",
+    desc:"Plataforma Lattes e estrutura do Relato Técnico.",
+    refs:[
+      {txt:"Biancolino et al. (2012). Protocolo para elaboração de relatos de produção técnica. GeP, 3(2), 294–307.", link:null},
+      {txt:"Maccari, Pang, Serra, Esperança & Santos (2026). Governança, Legitimidade e Qualidade na Pós-Graduação: Brasil–China. UNINOVE.", link:null},
+    ], entregas:[]
+  },
+  { num:6, data:"Entre aulas", tipo:"entre", titulo:"Atividade pré-aula 7",
+    desc:"Estudo dirigido das referências da aula 7, com foco nas produções técnicas e tecnológicas e sua articulação com o relato técnico. Preparação das resenhas e definição inicial do problema a ser tratado.",
+    refs:[
+      {txt:"Brasil (2019). Produção Técnica. Relatório GT CAPES/MEC. Brasília.", link:"https://www.capes.gov.br/images/novo_portal/documentos/DAV/avaliacao/10062019_Produ%C3%A7%C3%A3o-T%C3%A9cnica.pdf"},
+      {txt:"Serra & Ferreira (2015). O desafio de preparar a introdução de um artigo acadêmico. RIAE, 14(2).", link:"https://doi.org/10.5585/ijsm.v14i2.2227"},
+    ],
+    entregas:["Resenha crítica do Artigo 1 (2 páginas) — enviar por e-mail","Resenha crítica do Artigo 2 (2 páginas) — enviar por e-mail","1 página com o Problema a ser tratado no Relato Técnico — enviar por e-mail"]
+  },
+  { num:7, data:"08/05", tipo:"remota", titulo:"Produções Técnicas e Tecnológicas · Relato Técnico",
+    desc:"Produções Técnicas e Tecnológicas. Continuidade da construção do Relato Técnico.",
+    refs:[
+      {txt:"Brasil (2019). Produção Técnica. Relatório GT CAPES/MEC.", link:"https://www.capes.gov.br/images/novo_portal/documentos/DAV/avaliacao/10062019_Produ%C3%A7%C3%A3o-T%C3%A9cnica.pdf"},
+      {txt:"Serra & Ferreira (2015). O desafio de preparar a introdução de um artigo acadêmico. RIAE, 14(2).", link:"https://doi.org/10.5585/ijsm.v14i2.2227"},
+    ], entregas:[]
+  },
+  { num:8, data:"Entre aulas", tipo:"entre", titulo:"Atividade pré-aula 9",
+    desc:"Leitura analítica dos textos da aula 9, concentrando-se na construção da introdução, objetivos, modelos e referencial teórico. Refinamento do problema de pesquisa e preparação de versão preliminar da introdução.",
+    refs:[
+      {txt:"Serra (2015). Comentário editorial: a construção da revisão de literatura. RIAE, 14(3), 01–05.", link:"https://doi.org/10.5585/ijsm.v14i3.2271"},
+    ],
+    entregas:["Resenha crítica do artigo (2 páginas) — enviar por e-mail","Versão mais estruturada do Problema e a Introdução — enviar por e-mail"]
+  },
+  { num:9, data:"15/05", tipo:"presencial", titulo:"Relato Técnico – Introdução, Objetivos, Modelos e Referencial Teórico",
+    desc:"Aula presencial focada na estruturação das seções de introdução, objetivos, modelos e referencial teórico do relato técnico.",
+    refs:[
+      {txt:"Biancolino et al. (2012). Protocolo para elaboração de relatos de produção técnica. GeP, 3(2), 294–307.", link:null},
+      {txt:"Serra (2015). Comentário editorial: a construção da revisão de literatura. RIAE, 14(3), 01–05.", link:"https://doi.org/10.5585/ijsm.v14i3.2271"},
+    ], entregas:[]
+  },
+  { num:10, data:"Entre aulas", tipo:"entre", titulo:"Atividade pré-aula 11",
+    desc:"Leitura orientada com foco na definição e justificativa do método de pesquisa do relato técnico. Organização das seções já desenvolvidas e preparação de versão preliminar mais integrada.",
+    refs:[],
+    entregas:["Versão preliminar das seções 'Introdução', 'Referencial Teórico', 'Contexto do Projeto ou Situação-Problema' e 'Tipo de Intervenção e Mecanismos Adotados' (5 a 10 páginas) — enviar por e-mail"]
+  },
+  { num:11, data:"29/05", tipo:"remota", titulo:"Método da Pesquisa",
+    desc:"Discussão sobre método de pesquisa aplicado ao relato técnico.",
+    refs:[{txt:"Biancolino et al. (2012). Protocolo para elaboração de relatos de produção técnica. GeP, 3(2), 294–307.", link:null}],
+    entregas:[]
+  },
+  { num:12, data:"Entre aulas", tipo:"entre", titulo:"Atividade pré-aula 13",
+    desc:"Aprofundamento da leitura da referência-base para a aula 13 e revisão crítica da versão preliminar do relato técnico. Consolidação do texto, ajustes de coerência e preparação do seminário.",
+    refs:[{txt:"Biancolino et al. (2012). Protocolo para elaboração de relatos de produção técnica. GeP, 3(2), 294–307.", link:null}],
+    entregas:["Versão preliminar do Relato Técnico (10 a 12 páginas) — enviar por e-mail","Preparar seminário para apresentação do relato técnico"]
+  },
+  { num:13, data:"12/06", tipo:"presencial", titulo:"Relato Técnico – Orientações e Discussões",
+    desc:"Aula presencial dedicada a orientações individuais, discussões sobre os relatos técnicos em desenvolvimento e encaminhamentos para a versão final.",
+    refs:[{txt:"Biancolino et al. (2012). Protocolo para elaboração de relatos de produção técnica. GeP, 3(2), 294–307.", link:null}],
+    entregas:[]
+  },
+  { num:14, data:"Entre aulas", tipo:"entre", titulo:"Atividade pré-aula 15",
+    desc:"Revisão final do relato técnico a partir das orientações recebidas, com aperfeiçoamento da argumentação, estrutura e normalização do texto. Preparação da versão final e dos materiais de apresentação.",
+    refs:[],
+    entregas:["Relato técnico final revisado","Materiais de apresentação do seminário de encerramento"]
+  },
+  { num:15, data:"A definir", tipo:"avaliacao", titulo:"Relato Técnico – Ajustes finais e Seminário",
+    desc:"Apresentação e discussão dos relatos técnicos elaborados pelos discentes. Encerramento da disciplina.",
+    refs:[{txt:"Biancolino et al. (2012). Protocolo para elaboração de relatos de produção técnica. GeP, 3(2), 294–307.", link:null}],
+    entregas:[]
+  },
+];
+
+let expanded = null;
+
+function showTab(name, btn) {
+  ['cronograma','ementa','avaliacao'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===name ? '' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function dotClass(tipo) {
+  if (tipo==='presencial') return 'tl-dot presencial';
+  if (tipo==='remota') return 'tl-dot remota';
+  if (tipo==='avaliacao') return 'tl-dot avaliacao';
+  return 'tl-dot entre';
+}
+function badgeHtml(tipo, data) {
+  if (tipo==='presencial') return `<span class="badge badge-pres">Presencial · ${data}</span>`;
+  if (tipo==='remota') return `<span class="badge badge-rem">Remota · ${data}</span>`;
+  if (tipo==='avaliacao') return `<span class="badge badge-aval">Avaliação · ${data}</span>`;
+  return `<span class="badge badge-entre">Entre aulas</span>`;
+}
+
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = modulos.map((m, i) => {
+    const isLast = i === modulos.length - 1;
+    const refsHtml = m.refs.map(r => `
+      <div class="ref-item">
+        <span class="ref-icon">📄</span>
+        <div>${r.txt}${r.link ? `<a class="ref-link" href="${r.link}" target="_blank">${r.link}</a>` : ''}</div>
+      </div>`).join('');
+    const entregasHtml = m.entregas.map(e => `
+      <div class="entregas-item"><span class="ref-icon">📬</span><div>${e}</div></div>`).join('');
+    return `
+    <div class="tl-item" onclick="toggle(${m.num})">
+      <div class="tl-left">
+        <div class="${dotClass(m.tipo)}">${m.num}</div>
+        ${!isLast ? '<div class="tl-line"></div>' : ''}
+      </div>
+      <div class="tl-body${expanded===m.num?' expanded':''}" id="body-${m.num}" style="margin-bottom:${isLast?'0':'4px'}">
+        <div class="tl-date">${m.tipo==='entre' ? 'Atividade assíncrona' : 'Módulo '+m.num+' · '+m.data}</div>
+        <div class="tl-title">${m.titulo}</div>
+        <div class="tl-badges">${badgeHtml(m.tipo, m.data)}${m.entregas.length>0?`<span class="badge" style="background:#FAEEDA;color:#633806">${m.entregas.length} entrega(s)</span>`:''}</div>
+        <div class="detail${expanded===m.num?' show':''}" id="detail-${m.num}">
+          ${m.desc ? `<p class="detail-desc">${m.desc}</p>` : ''}
+          ${m.refs.length > 0 ? `<div class="section-label" style="margin-bottom:6px">Referências</div>${refsHtml}` : ''}
+          ${m.entregas.length > 0 ? `<div class="section-label" style="margin:10px 0 6px">Entregas</div>${entregasHtml}` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggle(num) {
+  const detail = document.getElementById('detail-'+num);
+  const body = document.getElementById('body-'+num);
+  const isOpen = detail.classList.contains('show');
+  if (expanded !== null && expanded !== num) {
+    document.getElementById('detail-'+expanded).classList.remove('show');
+    document.getElementById('body-'+expanded).classList.remove('expanded');
+  }
+  detail.classList.toggle('show', !isOpen);
+  body.classList.toggle('expanded', !isOpen);
+  expanded = !isOpen ? num : null;
+}
+
+renderTimeline();
+</script>
+</body>
+</html>
